@@ -55,7 +55,7 @@ class DOLSection
 public:
 	unsigned int Address;
 	unsigned int Size;
-	std::size_t Offset;
+	unsigned int Offset;
 	unsigned char Index;
 	const unsigned char *Data;
 

@@ -100,7 +100,7 @@ void DolBinary::Validate(bool updateValidation)
 	if (!IsAligned())
 		messages.push_back({MessageLevel::Warning, "input file is not 32 byte aligned, this CAN cause issues with booting!"});
 
-	for (auto &section : TextSections)
+	for (const auto &section : TextSections)
 	{
 		if (hasCriticalErrors())
 			break;
@@ -123,7 +123,7 @@ void DolBinary::Validate(bool updateValidation)
 		}
 	}
 
-	for (auto &section : DataSections)
+	for (const auto &section : DataSections)
 	{
 		if (hasCriticalErrors())
 			break;
@@ -155,7 +155,7 @@ void DolBinary::Validate(bool updateValidation)
 	// all messages >= criticalerrors = thrown
 	auto hasErrors = hasCriticalErrors();
 	std::string message = "";
-	for (auto &msg : messages)
+	for (const auto &msg : messages)
 	{
 		if (msg.Level < minorMessageLevel)
 			printf("%s\n", msg.Combine().c_str());
