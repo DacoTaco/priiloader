@@ -569,14 +569,14 @@ void SetSettings( void )
 					)
 				{
 					settings->ReturnTo++;
-					if( settings->ReturnTo > RETURNTO_FILE )
+					if( settings->ReturnTo > RETURNTO_HBC )
 						settings->ReturnTo = RETURNTO_SYSMENU;
 
 					redraw=true;
 				} else if ( pressed & INPUT_BUTTON_LEFT ) {
 
 					if( settings->ReturnTo == RETURNTO_SYSMENU )
-						settings->ReturnTo = RETURNTO_FILE;
+						settings->ReturnTo = RETURNTO_HBC;
 					else
 						settings->ReturnTo--;
 
@@ -957,16 +957,19 @@ void SetSettings( void )
 			switch( settings->ReturnTo )
 			{
 				case RETURNTO_SYSMENU:
-					PrintFormat( cur_off==1, 0, 128,    "             Return to:          System Menu    ");
+					PrintFormat( cur_off==1, 0, 128,    "             Return to:          System Menu     ");
 				break;
 				case RETURNTO_PRIILOADER:
-					PrintFormat( cur_off==1, 0, 128,    "             Return to:          Priiloader     ");
+					PrintFormat( cur_off==1, 0, 128,    "             Return to:          Priiloader      ");
 				break;
 				case RETURNTO_AUTOBOOT:
-					PrintFormat( cur_off==1, 0, 128,    "             Return to:          Autoboot       ");
+					PrintFormat( cur_off==1, 0, 128,    "             Return to:          Autoboot        ");
 				break;
 				case RETURNTO_FILE:
-					PrintFormat( cur_off==1, 0, 128,    "             Return to:          Installed File ");
+					PrintFormat( cur_off==1, 0, 128,    "             Return to:          Installed File  ");
+				break;
+				case RETURNTO_HBC:
+					PrintFormat( cur_off==1, 0, 128,    "             Return to:          Homebrew Channel");
 				break;
 				default:
 					gdprintf("SetSettings : unknown return to value %d",settings->ReturnTo);
@@ -2571,7 +2574,6 @@ int main(int argc, char **argv)
 				switch( SGetSetting(SETTING_RETURNTO) )
 				{
 					case RETURNTO_SYSMENU:
-						gprintf("ReturnTo:System Menu");
 						BootMainSysMenu();
 						break;
 
@@ -2581,6 +2583,10 @@ int main(int argc, char **argv)
 
 					case RETURNTO_FILE:
 						AutoBootDol();
+						break;
+
+					case RETURNTO_HBC:
+						LoadHBC();
 						break;
 
 					default:
