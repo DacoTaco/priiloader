@@ -50,6 +50,7 @@ const std::vector<std::shared_ptr<TitleDescription>> HBCTitles = {
 	std::make_shared<TitleDescription>(0x00010001AF1BF516LL, "0.7 - 1.1"),
 	std::make_shared<TitleDescription>(0x000100014C554C5ALL, "LULZ"),
 	std::make_shared<TitleDescription>(0x000100014F484243LL, "OpenHBC 1.4"),
+	std::make_shared<TitleDescription>(0x000100024F484243LL, "OpenHBC 1.4 System version")
 };
 
 #define UNKNOWN_TITLE_NAME		"????????"
